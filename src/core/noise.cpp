@@ -167,16 +167,16 @@ void samplePerlinBeta17TerrainCore(const PerlinNoise*noise,double*values,
 			const double g111=gradientDot(
 				permutation[static_cast<int>(yzHash11)+1],x-1.0,y-1.0,z-1.0);
 
-			xLerpY0Z0=lerp(xFade,g000,g100);
-			xLerpY1Z0=lerp(xFade,g010,g110);
-			xLerpY0Z1=lerp(xFade,g001,g101);
-			xLerpY1Z1=lerp(xFade,g011,g111);
+			xLerpY0Z0=cubiomesLerp(xFade,g000,g100);
+			xLerpY1Z0=cubiomesLerp(xFade,g010,g110);
+			xLerpY0Z1=cubiomesLerp(xFade,g001,g101);
+			xLerpY1Z1=cubiomesLerp(xFade,g011,g111);
 		}
 
 		if(yi>=7){
-			const double yz0=lerp(yFade,xLerpY0Z0,xLerpY1Z0);
-			const double yz1=lerp(yFade,xLerpY0Z1,xLerpY1Z1);
-			values[yi-7]+=lerp(zFade,yz0,yz1)*noise->amplitude;
+			const double yz0=cubiomesLerp(yFade,xLerpY0Z0,xLerpY1Z0);
+			const double yz1=cubiomesLerp(yFade,xLerpY0Z1,xLerpY1Z1);
+			values[yi-7]+=cubiomesLerp(zFade,yz0,yz1)*noise->amplitude;
 		}
 	}
 }
@@ -268,15 +268,15 @@ double samplePerlin(const PerlinNoise*noise,double x,double y,double z,
 	double v111=cubiomes::noise_detail::gradientDot(
 		permutation[static_cast<int>(yzOffset11)+1],x-1.0,y-1.0,z-1.0);
 
-	v000=lerp(xFade,v000,v100);
-	v010=lerp(xFade,v010,v110);
-	v001=lerp(xFade,v001,v101);
-	v011=lerp(xFade,v011,v111);
+	v000=cubiomesLerp(xFade,v000,v100);
+	v010=cubiomesLerp(xFade,v010,v110);
+	v001=cubiomesLerp(xFade,v001,v101);
+	v011=cubiomesLerp(xFade,v011,v111);
 
-	v000=lerp(yFade,v000,v010);
-	v001=lerp(yFade,v001,v011);
+	v000=cubiomesLerp(yFade,v000,v010);
+	v001=cubiomesLerp(yFade,v001,v011);
 
-	return lerp(zFade,v000,v001);
+	return cubiomesLerp(zFade,v000,v001);
 }
 
 double sampleSimplex2D(const PerlinNoise*noise,double x,double y){

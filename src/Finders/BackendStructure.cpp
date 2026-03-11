@@ -562,8 +562,8 @@ int isEndChunkEmpty(const EndNoise*en,const SurfaceNoise*sn,uint64_t seed,
 				double pivot=inverse_drop[k]-noise;
 				noise+=
 					sampleSurfaceNoiseBetween(sn,x+i,k,z+j,pivot-eps,pivot+eps);
-				noise=lerp(u,-3000,noise);
-				noise=lerp(l,-30,noise);
+				noise=cubiomesLerp(u,-3000,noise);
+				noise=cubiomesLerp(l,-30,noise);
 				if(noise>0)
 					return 0;
 			}
@@ -586,8 +586,8 @@ int isEndChunkEmpty(const EndNoise*en,const SurfaceNoise*sn,uint64_t seed,
 				double pivot=inverse_drop[k]-noise;
 				noise+=
 					sampleSurfaceNoiseBetween(sn,x+i,k,z+j,pivot-eps,pivot+eps);
-				noise=lerp(u,-3000,noise);
-				noise=lerp(l,-30,noise);
+				noise=cubiomesLerp(u,-3000,noise);
+				noise=cubiomesLerp(l,-30,noise);
 				if(noise>0)
 					goto L_check_full;
 			}

@@ -148,7 +148,11 @@ target_link_libraries(cubiomes PUBLIC cubiomes_obj)
 target_link_libraries(cubiomes_static PUBLIC cubiomes_obj)
 
 set_target_properties(cubiomes PROPERTIES OUTPUT_NAME cubiomes)
-set_target_properties(cubiomes_static PROPERTIES OUTPUT_NAME cubiomes)
+if (WIN32)
+    set_target_properties(cubiomes_static PROPERTIES OUTPUT_NAME cubiomes_static)
+else()
+    set_target_properties(cubiomes_static PROPERTIES OUTPUT_NAME cubiomes)
+endif()
 
 if (MSVC)
     target_link_options(cubiomes PRIVATE $<$<CONFIG:Release>:/LTCG>)
